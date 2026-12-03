@@ -1,4 +1,4 @@
-## **GDD — “Copper Lords” (working title)**
+## **GDD — “Copper & Coppers” (working title)**
 
 **Theme:** Micromanagement  
 **Object:** Coin  
@@ -373,7 +373,7 @@ You can plug AI into:
 
 # **10\. Naming \+ Positioning (itch-ready)**
 
-* **Copper Lords**  
+* **Copper & Coppers**  
 * **The Coin Syndicate**  
 * **Odds & Empire**  
 * **Flipstreet**

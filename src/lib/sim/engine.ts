@@ -2,7 +2,7 @@
 import { LuaFactory } from 'wasmoon';
 
 const luaFiles = import.meta.glob('../../../dredwork/**/*.lua', { query: '?raw', eager: true });
-const copperLordsLua = import.meta.glob('./copperlords.lua', { query: '?raw', eager: true });
+const copperAndCoppersLua = import.meta.glob('./copper_and_coppers.lua', { query: '?raw', eager: true });
 
 export interface GameState {
     coins: number;
@@ -100,12 +100,12 @@ export class SimulationEngine {
                 `);
             }
 
-            const clContent = (copperLordsLua['./copperlords.lua'] as any).default;
-            this.lua.global.set('__lua_content_copperlords', clContent);
+            const clContent = (copperAndCoppersLua['./copper_and_coppers.lua'] as any).default;
+            this.lua.global.set('__lua_content_copper_and_coppers', clContent);
             await this.lua.doString(`
-                package.preload["copperlords"] = function()
-                    local chunk, err = load(__lua_content_copperlords, "copperlords.lua")
-                    if not chunk then error("Failed to load module copperlords: " .. tostring(err)) end
+                package.preload["copper_and_coppers"] = function()
+                    local chunk, err = load(__lua_content_copper_and_coppers, "copper_and_coppers.lua")
+                    if not chunk then error("Failed to load module copper_and_coppers: " .. tostring(err)) end
                     return chunk()
                 end
             `);
@@ -116,9 +116,9 @@ export class SimulationEngine {
 
             await this.lua.doString(`
                 local Engine = require("dredwork_engine")
-                local CopperLords = require("copperlords")
+                local CopperCoppers = require("copper_and_coppers")
                 _G.engine = Engine.new({ seed = os.time(), log_sink = __js_log_sink })
-                CopperLords.init(_G.engine)
+                CopperCoppers.init(_G.engine)
                 -- Aggressive GC to keep heap tidy
                 collectgarbage("setpause", 100)
                 collectgarbage("setstepmul", 400)
@@ -127,7 +127,7 @@ export class SimulationEngine {
             // Precompile all hot-path functions as named Lua globals.
             // __cl_bribe returns a table (not multi-return) for clean bridge crossing.
             await this.lua.doString(`
-                local CL = require("copperlords")
+                local CL = require("copper_and_coppers")
 
                 _G.__cl_get_state = function()
                     local gs = _G.engine.game_state
